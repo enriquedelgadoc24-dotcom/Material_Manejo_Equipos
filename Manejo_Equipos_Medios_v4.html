@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manejo de Equipos y Medios de Transporte — Versión Integrada v4 — Jorge E Delgado C</title>
+<style>
+:root{--bg:#0f172a;--panel:#1e293b;--accent:#38bdf8;--muted:#b8c7d6;}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:#f1f5f9;}
+#sidebar{width:340px;background:var(--panel);padding:20px;box-shadow:2px 0 8px rgba(0,0,0,0.5);position:fixed;height:100vh;overflow:auto;}
+#sidebar h2{color:var(--accent);text-align:center;margin:0 0 6px 0;font-size:20px;}
+#sidebar .institution{color:var(--muted);text-align:center;font-size:13px;margin-bottom:12px;}
+#sidebar ul{list-style:none;padding:0;margin:0}
+#sidebar li{padding:12px;border-bottom:1px solid #273244;cursor:pointer;font-size:15px}
+#sidebar li:hover{background:rgba(56,189,248,0.06);transform:translateX(6px);}
+#content{margin-left:360px;padding:28px;min-height:100vh;overflow:auto;}
+header{background:linear-gradient(90deg,#071028,#0b1830);padding:18px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,0.6)}
+.header-left{font-size:20px;color:var(--accent);font-weight:800}
+.header-right{color:var(--muted);text-align:right;font-size:13px}
+main section{margin-bottom:20px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+h1,h2,h3{color:var(--accent);margin:6px 0}
+p,li,dt,dd,td,th{color:var(--muted);font-size:15px;line-height:1.45}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+th,td{padding:10px;border:1px solid rgba(255,255,255,0.04);text-align:left}
+th{background:rgba(56,189,248,0.06);color:var(--accent);font-weight:700}
+img{max-width:100%;border-radius:8px;margin-top:10px;border:1px solid rgba(255,255,255,0.03)}
+.controls{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.quiz{background:linear-gradient(90deg,rgba(0,0,0,0.06),rgba(255,255,255,0.01));padding:12px;border-radius:8px}
+.qcard{padding:12px;margin:10px 0;background:#071428;border-radius:8px}
+label{display:block;margin:8px 0;cursor:pointer;font-size:15px}
+input[type="checkbox"],input[type="radio"]{transform:scale(1.15);margin-right:10px}
+select,input[type="text"],input[type="date"]{font-size:15px;padding:8px;border-radius:6px;background:#071a2a;color:#e6f3f7;border:1px solid rgba(255,255,255,0.04)}
+.result{margin-top:14px;font-size:17px;color:var(--accent);font-weight:700}
+footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:900px){#sidebar{position:relative;width:100%;height:auto}#content{margin-left:0;padding:14px}header{flex-direction:column;align-items:flex-start}}
+@media print{#sidebar,.controls,footer{display:none}body{background:white;color:black}main section{background:white;box-shadow:none}table,th,td{color:black}}
+</style>
+</head>
+<body>
+<div id="sidebar" role="navigation" aria-label="Menú">
+  <h2>Manejo de Equipos y Medios</h2>
+  <div class="institution"><strong>Jorge E Delgado C - Capacitaciones</strong><br>Centro de Formación Técnico Laboral</div>
+  <ul>
+    <li onclick="showSection('inicio')">Inicio</li>
+    <li onclick="showSection('terrestre')">Transporte Terrestre</li>
+    <li onclick="showSection('ferreo')">Transporte Férreo</li>
+    <li onclick="showSection('aereo')">Transporte Aéreo</li>
+    <li onclick="showSection('maritimo')">Transporte Marítimo</li>
+    <li onclick="showSection('maritimo_imo')">— Sub. Clasif. Buques (IMO)</li>
+    <li onclick="showSection('equipos')">Equipos — Detalle</li>
+    <li onclick="showSection('comparativo')">Comparativo ampliado</li>
+    <li onclick="showSection('procedimientos')">Procedimientos y Mto</li>
+    <li onclick="showSection('evaluacion')">Evaluación</li>
+    <li onclick="showSection('glosario')">Glosario</li>
+  </ul>
+</div>
+
+<div id="content">
+  <header>
+    <div class="header-left">Manejo de Equipos y Medios de Transporte</div>
+    <div class="header-right">
+      <div>Jorge E Delgado C - Capacitaciones</div>
+      <div style="margin-top:6px">Centro de Formación Técnico Laboral</div>
+      <div id="fechaHeader" style="margin-top:6px;color:var(--muted)"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio">
+      <h1>Introducción</h1>
+      <p>Esta guía integrada presenta una descripción técnica y operativa de los principales medios de transporte (terrestre, férreo, aéreo y marítimo) y los equipos asociados. Se ha fusionado contenido técnico ampliado y una evaluación completa con criterios actualizados para la formación en centros técnicos. El documento mantiene la estética y estructura de la versión base (v2) y ha sido ampliado con contenidos seleccionados de la versión v3 para ofrecer mayor profundidad y cobertura temática.</p>
+    </section>
+
+    <section id="terrestre" style="display:none">
+      <h2>Transporte Terrestre</h2>
+      <p><strong>Definición:</strong> El transporte terrestre comprende el movimiento de personas y mercancías por carretera mediante vehículos como automóviles, camionetas, camiones, tractocamiones y autobuses. Es la opción más flexible para la distribución local y la entrega puerta a puerta.</p>
+      <h3>Funcionamiento y componentes principales</h3>
+      <ul>
+        <li><strong>Chasis y carrocería:</strong> Estructura base que soporta la carga.</li>
+        <li><strong>Sistema de propulsión:</strong> Motor, transmisión, ejes y sistema de combustible.</li>
+        <li><strong>Sistemas auxiliares:</strong> Frenos, suspensión, dirección y sistemas eléctricos.</li>
+        <li><strong>Sistemas de seguridad:</strong> ABS, control de estabilidad, luces, señalización.</li>
+      </ul>
+      <h3>Equipos y descripción ampliada</h3>
+      <table>
+        <tr><th>Equipo</th><th>Descripción técnica</th><th>Uso principal</th></tr>
+        <tr><td>Grúa móvil sobre camión</td><td>Equipo montado sobre chasis de camión con pluma hidráulica y sistema de grúa telescópica. Permite izado y posicionamiento de cargas en obra.</td><td>Carga/descarga en obras y maniobras logísticas.</td></tr>
+        <tr><td>Montacargas</td><td>Máquina industrial con mástil y horquillas, accionada por motor eléctrico o diésel, diseñada para manipular pallets y material en almacenes.</td><td>Movimiento interno de mercancías en bodegas y patios.</td></tr>
+        <tr><td>Volqueta</td><td>Camión con caja articulada que se inclina para descargar material a granel. Construida para trabajos en obra y minería ligera.</td><td>Transporte de materiales sueltos (grava, arena, escombros).</td></tr>
+        <tr><td>Excavadora</td><td>Equipo sobre orugas o ruedas con brazo articulado y cucharón. Utiliza sistemas hidráulicos para excavación y carga.</td><td>Excavación, carga en volquetas, movimientos de tierra.</td></tr>
+      </table>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Heavy_truck_and_crane.jpg" alt="Grúa móvil y camión">
+      <h3>Ventajas y limitaciones</h3>
+      <p>El transporte terrestre destaca por su flexibilidad y capacidad de entrega puerta a puerta, pero se ve limitado por la infraestructura vial, congestión, regulaciones y costos operativos en distancias largas.</p>
+    </section>
+    <section id="ferreo" style="display:none">
+      <h2>Transporte Férreo</h2>
+      <p><strong>Definición:</strong> Es el sistema de transporte que utiliza trenes que circulan sobre rieles o vías férreas para el traslado de carga o pasajeros. Su eficiencia radica en la capacidad de mover grandes volúmenes con bajo consumo energético.</p>
+      <h3>Componentes técnicos</h3>
+      <ul>
+        <li><strong>Locomotora:</strong> Unidad motriz que genera la tracción del tren.</li>
+        <li><strong>Vagones:</strong> Elementos destinados al transporte de carga o pasajeros.</li>
+        <li><strong>Vías férreas:</strong> Estructura de rieles, durmientes y balasto que soporta y guía el tren.</li>
+        <li><strong>Sistemas de control:</strong> Señalización y control automático del tráfico ferroviario.</li>
+      </ul>
+      <h3>Ventajas y consideraciones</h3>
+      <p>El transporte férreo es económico y seguro para grandes distancias, pero requiere inversiones en infraestructura y mantenimiento especializado.</p>
+    </section>
+
+    <section id="aereo" style="display:none">
+      <h2>Transporte Aéreo</h2>
+      <p><strong>Definición:</strong> Es el desplazamiento de personas o mercancías por medio de aeronaves, a través del espacio aéreo. Permite un transporte rápido y eficiente, especialmente para bienes perecederos o de alto valor.</p>
+      <h3>Tipos de aeronaves</h3>
+      <ul>
+        <li><strong>Aviones de carga:</strong> Adaptados para mercancías voluminosas o pesadas.</li>
+        <li><strong>Aviones de pasajeros:</strong> Transporte de personas, con diferentes capacidades y rangos de vuelo.</li>
+        <li><strong>Helicópteros:</strong> Capaces de despegar y aterrizar verticalmente, usados en rescates y transporte especializado.</li>
+      </ul>
+      <p>El transporte aéreo es el más rápido, pero también el más costoso y dependiente de las condiciones meteorológicas.</p>
+    </section>
+
+    <section id="maritimo" style="display:none">
+      <h2>Transporte Marítimo</h2>
+      <p><strong>Definición:</strong> Medio de transporte internacional que utiliza embarcaciones o buques para el traslado de grandes volúmenes de mercancía a través del mar, ríos o canales.</p>
+      <h3>Tipos de embarcaciones</h3>
+      <ul>
+        <li><strong>Buques portacontenedores:</strong> Diseñados para transportar contenedores estandarizados ISO.</li>
+        <li><strong>Buques tanque:</strong> Transportan líquidos a granel como petróleo, gas o productos químicos.</li>
+        <li><strong>Buques graneleros:</strong> Especializados en el transporte de carga seca como granos o minerales.</li>
+        <li><strong>Buques Ro-Ro:</strong> Permiten embarque y desembarque de vehículos rodantes.</li>
+      </ul>
+      <h3>Infraestructura portuaria</h3>
+      <ul>
+        <li><strong>Muelles:</strong> Espacios de atraque y operación de carga/descarga.</li>
+        <li><strong>Terminales:</strong> Zonas especializadas en tipos de carga (contenedores, líquidos, etc.).</li>
+        <li><strong>Equipos de izado:</strong> Grúas pórtico, móviles y de brazo.</li>
+      </ul>
+    </section>
+
+    <section id="maritimo_imo" style="display:none">
+      <h2>Clasificación de Buques (según la IMO)</h2>
+      <p>De acuerdo con la <strong>Organización Marítima Internacional (IMO)</strong>, los buques se clasifican según su función, tipo de carga y diseño estructural:</p>
+      <table>
+        <tr><th>Tipo de buque</th><th>Función principal</th><th>Ejemplo</th></tr>
+        <tr><td>Buques de carga general</td><td>Transporte de mercancías diversas.</td><td>Cargueros multipropósito.</td></tr>
+        <tr><td>Portacontenedores</td><td>Transporte de contenedores estandarizados.</td><td>Clase Panamax o Post-Panamax.</td></tr>
+        <tr><td>Graneleros</td><td>Carga seca a granel (minerales, granos).</td><td>Bulk Carrier.</td></tr>
+        <tr><td>Petroleros / Quimiqueros</td><td>Transporte de hidrocarburos o químicos líquidos.</td><td>VLCC, MR Tanker.</td></tr>
+        <tr><td>Ro-Ro</td><td>Vehículos rodantes.</td><td>Ferries, transportes automotrices.</td></tr>
+        <tr><td>Buques de apoyo</td><td>Servicios de apoyo portuario.</td><td>Remolcadores, dragas, abastecedores offshore.</td></tr>
+      </table>
+    </section>
+
+    <section id="equipos" style="display:none">
+      <h2>Equipos de manejo y transporte — detalle ampliado</h2>
+      <p>En el entorno portuario y logístico se emplean equipos especializados según la naturaleza de la carga y la operación. A continuación se presentan los equipos con descripción técnica y capacidades:</p>
+      <table>
+        <tr><th>Equipo</th><th>Capacidad</th><th>Uso</th><th>Descripción técnica</th></tr>
+        <tr><td>Montacargas</td><td>1.5 a 5 toneladas</td><td>Movimiento de pallets y materiales</td><td>Mástil telescópico, horquillas ajustables, motor eléctrico o diésel, dirección hidráulica.</td></tr>
+        <tr><td>Grúa pórtico</td><td>40 a 80 toneladas</td><td>Izado de contenedores</td><td>Estructura metálica con pórticos móviles, spreader ajustable, control desde cabina elevada.</td></tr>
+        <tr><td>Grúa STC</td><td>Hasta 100 toneladas</td><td>Descarga directa de buques</td><td>Grúa fija de gran capacidad, sistema eléctrico y spreader modular.</td></tr>
+        <tr><td>Camión articulado</td><td>Hasta 60 toneladas</td><td>Transporte terrestre interno</td><td>Tractocamión con semirremolque, sistema de frenos ABS, articulación de quinta rueda.</td></tr>
+        <tr><td>Carretilla elevadora</td><td>Hasta 3 toneladas</td><td>Movimiento de carga ligera</td><td>Pequeña máquina eléctrica o manual para bodegas y patios logísticos.</td></tr>
+      </table>
+    </section>
+
+    <section id="comparativo" style="display:none">
+      <h2>Cuadro comparativo de equipos</h2>
+      <p>La siguiente tabla amplía la información técnica comparativa entre los principales equipos de manejo portuario:</p>
+      <table>
+        <tr><th>Equipo</th><th>Tipo</th><th>Capacidad</th><th>Uso</th><th>Descripción técnica</th></tr>
+        <tr><td>Montacargas</td><td>Terrestre</td><td>1.5–5 ton</td><td>Carga/descarga pallets</td><td>Mástil telescópico, horquillas ajustables, dirección hidráulica.</td></tr>
+        <tr><td>Grúa Pórtico</td><td>Marítimo</td><td>40–80 ton</td><td>Contenedores en muelle</td><td>Control remoto, spreader automático, desplazamiento sobre rieles.</td></tr>
+        <tr><td>Grúa STC</td><td>Marítimo</td><td>100 ton</td><td>Izado desde buque</td><td>Estructura fija, cabina de control superior, motor eléctrico trifásico.</td></tr>
+        <tr><td>Camión Articulado</td><td>Terrestre</td><td>60 ton</td><td>Traslado interno de contenedores</td><td>Tractocamión con semirremolque tipo chasis portacontenedor.</td></tr>
+        <tr><td>Carretilla Elevadora</td><td>Terrestre</td><td>3 ton</td><td>Mov. interno de materiales</td><td>Batería eléctrica, elevación hidráulica.</td></tr>
+      </table>
+    </section>
+    <section id="procedimientos" style="display:none">
+      <h2>Procedimientos y Mantenimiento</h2>
+      <p>En las operaciones portuarias, el manejo de equipos requiere seguir procedimientos estandarizados que garanticen seguridad, eficiencia y protección ambiental. A continuación, se presentan los pasos principales para la operación segura de los equipos más comunes:</p>
+
+      <h3>Montacargas</h3>
+      <ol>
+        <li>Realizar inspección visual y revisión de niveles (aceite, combustible, hidráulico).</li>
+        <li>Comprobar el correcto funcionamiento del freno y la bocina.</li>
+        <li>Durante la operación, mantener la carga baja y el mástil vertical.</li>
+        <li>No transportar personas sobre las horquillas.</li>
+        <li>Estacionar con el freno de mano activado y horquillas apoyadas en el suelo.</li>
+      </ol>
+
+      <h3>Camión Articulado</h3>
+      <ol>
+        <li>Verificar acople seguro entre tractocamión y semirremolque.</li>
+        <li>Revisar presión de llantas, luces y sistema de frenos.</li>
+        <li>Durante carga o descarga, colocar calzos y freno de mano.</li>
+        <li>Respetar rutas internas y señalización del puerto.</li>
+        <li>Registrar el checklist de mantenimiento diario.</li>
+      </ol>
+
+      <h3>Grúa Pórtico</h3>
+      <ol>
+        <li>Inspeccionar cables, ganchos y sistemas de control.</li>
+        <li>Comprobar funcionamiento del spreader y sistemas de seguridad.</li>
+        <li>Evitar izar contenedores con peso desconocido o fuera de límites.</li>
+        <li>Seguir instrucciones de coordinación con señalero.</li>
+        <li>Reportar cualquier anomalía a mantenimiento.</li>
+      </ol>
+
+      <h3>Grúa STC (Ship-to-Shore)</h3>
+      <ol>
+        <li>Revisar el spreader, limitadores y condiciones meteorológicas antes de operar.</li>
+        <li>Coordinar con el puente del buque y el jefe de muelle mediante radio.</li>
+        <li>Elevar y descender lentamente para evitar balanceo de carga.</li>
+        <li>Suspender operaciones con vientos fuertes o movimiento excesivo del buque.</li>
+        <li>Registrar cada operación en la bitácora.</li>
+      </ol>
+
+      <h3>Carretilla Elevadora / Transpaleta</h3>
+      <ol>
+        <li>Revisar batería o nivel de carga.</li>
+        <li>Inspeccionar ruedas, frenos y controles de dirección.</li>
+        <li>Evitar sobrecarga o uso en rampas de gran pendiente.</li>
+        <li>Almacenar el equipo en área designada, con horquillas bajadas.</li>
+      </ol>
+
+      <h3>Mantenimiento Preventivo Diario</h3>
+      <ul>
+        <li>Limpieza y verificación visual del equipo.</li>
+        <li>Lubricación de partes móviles.</li>
+        <li>Revisión de niveles (aceite, refrigerante, hidráulico).</li>
+        <li>Pruebas de funcionamiento de luces y frenos.</li>
+        <li>Reporte inmediato de fallas o fugas.</li>
+      </ul>
+
+      <h3>Protocolos de Seguridad</h3>
+      <ul>
+        <li>Uso obligatorio de EPP: casco, chaleco reflectivo, botas, guantes y gafas.</li>
+        <li>Comunicación clara mediante señales visuales o radio.</li>
+        <li>No trabajar bajo influencia de alcohol o sustancias.</li>
+        <li>Mantener el área despejada de peatones.</li>
+        <li>Respetar límites de velocidad y normas de tránsito internas.</li>
+      </ul>
+    </section>
+<section id="evaluacion" style="display:none">
+  <h2>Evaluación Teórico–Práctica — Versión Integrada (Modular, 20 preguntas)</h2>
+  <p>Complete nombre y fecha. Responda las 20 preguntas (4 por módulo). Cuando termine, haga clic en <strong>Enviar y Calificar</strong>.</p>
+
+  <div style="display:flex;gap:10px;margin-top:10px;margin-bottom:10px">
+    <input type="text" id="evalV4_nombre" placeholder="Nombre completo" style="min-width:300px;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:#071a2a;color:#e6f3f7">
+    <input type="date" id="evalV4_fecha" style="padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.04);background:#071a2a;color:#e6f3f7">
+  </div>
+
+  <div id="evalV4_quizContainer" class="quiz" aria-label="Preguntas" style="margin-top:12px">
+    <!-- Preguntas generadas por JavaScript -->
+  </div>
+
+  <div class="controls" style="margin-top:12px">
+    <button onclick="evalV4_gradeQuiz()">Enviar y Calificar</button>
+    <button class="btn-ghost" onclick="evalV4_startNewAttempt()">Nueva evaluación</button>
+    <button class="btn-ghost" onclick="evalV4_downloadCSV()">Descargar CSV</button>
+    <div id="evalV4_resultBox" class="result" role="status" style="margin-left:12px"></div>
+  </div>
+
+  <div id="evalV4_breakdown" style="margin-top:12px;color:var(--muted);font-size:14px"></div>
+
+  <script>
+  // Evaluación modular v4 - 20 preguntas (4 por módulo) - JavaScript aislado con prefijo evalV4_
+  (function(){
+    // Banco de preguntas (20 — 4 por módulo). Formato: {id,module,text,options:[{id,text}],correct:'optid'}
+    const questions = [
+      // Montacargas (M1)
+      {id:'M1Q1', module:'Montacargas', text:'¿A qué altura se recomienda mantener la carga durante el transporte?', options:[{id:'a','text':'A nivel del suelo'},{id:'b','text':'10–15 cm del suelo'},{id:'c','text':'A la altura del pecho del operador'},{id:'d','text':'Tan alta como sea posible'}], correct:'b'},
+      {id:'M1Q2', module:'Montacargas', text:'¿Qué elemento indica la capacidad máxima de carga del montacargas?', options:[{id:'a','text':'Placa de capacidad'},{id:'b','text':'El color de la pintura'},{id:'c','text':'Tipo de neumáticos'},{id:'d','text':'Tamaño del asiento'}], correct:'a'},
+      {id:'M1Q3', module:'Montacargas', text:'¿Cuál es una acción preventiva ante ruidos extraños en el sistema hidráulico?', options:[{id:'a','text':'Continuar operación'},{id:'b','text':'Informar y detener equipo'},{id:'c','text':'Incrementar velocidad'},{id:'d','text':'Ignorar hasta el final del turno'}], correct:'b'},
+      {id:'M1Q4', module:'Montacargas', text:'¿Qué EPP es obligatorio al operar un montacargas?', options:[{id:'a','text':'Casco y chaleco reflectivo'},{id:'b','text':'Sombrero de tela'},{id:'c','text':'Zapatillas deportivas'},{id:'d','text':'Ropa de algodón sin protección'}], correct:'a'},
+
+      // Camión Articulado (M2)
+      {id:'M2Q1', module:'Camión Articulado', text:'¿Qué elemento asegura el acople entre tractora y semirremolque?', options:[{id:'a','text':'Quinta rueda / kingpin'},{id:'b','text':'Placa de matrícula'},{id:'c','text':'Radio del conductor'},{id:'d','text':'Luces traseras'}], correct:'a'},
+      {id:'M2Q2', module:'Camión Articulado', text:'Antes de la carga/descarga, el conductor debe:', options:[{id:'a','text':'Colocar calzos y freno de estacionamiento'},{id:'b','text':'Dejar motor acelerando'},{id:'c','text':'Apagar las luces'},{id:'d','text':'Abrir puertas al azar'}], correct:'a'},
+      {id:'M2Q3', module:'Camión Articulado', text:'¿Qué documento es imprescindible portar en tránsito de carga?', options:[{id:'a','text':'Manifiesto / guía de carga'},{id:'b','text':'Menú de la cafetería'},{id:'c','text':'Folleto turístico'},{id:'d','text':'Registro de llamadas'}], correct:'a'},
+      {id:'M2Q4', module:'Camión Articulado', text:'¿Cuál es una medida para evitar desplazamientos durante el transporte?', options:[{id:'a','text':'Sobrecargar el vehículo'},{id:'b','text':'Asegurar la carga con amarres adecuados'},{id:'c','text':'Circular con puertas abiertas'},{id:'d','text':'Ignorar la distribución de peso'}], correct:'b'},
+
+      // Grúa Pórtico (M3)
+      {id:'G3Q1', module:'Grúa Pórtico', text:'¿Qué dispositivo se usa para enganchar contenedores a la grúa pórtico?', options:[{id:'a','text':'Spreader'},{id:'b','text':'Horquilla'},{id:'c','text':'Cinta'},{id:'d','text':'Cable de remolque'}], correct:'a'},
+      {id:'G3Q2', module:'Grúa Pórtico', text:'Antes de izar, ¿qué debe comprobar el operador?', options:[{id:'a','text':'Peso del contenedor y bloqueo del spreader'},{id:'b','text':'Color del contenedor'},{id:'c','text':'Si hay música en la radio'},{id:'d','text':'Temperatura del operador'}], correct:'a'},
+      {id:'G3Q3', module:'Grúa Pórtico', text:'¿Qué acción es incorrecta al transportar un contenedor en altura?', options:[{id:'a','text':'Desplazarse a velocidad moderada'},{id:'b','text':'Realizar giros bruscos con carga elevada'},{id:'c','text':'Mantener comunicación con señalero'},{id:'d','text':'Evitar operar con vientos muy fuertes'}], correct:'b'},
+      {id:'G3Q4', module:'Grúa Pórtico', text:'¿Qué debe registrarse después de cada turno?', options:[{id:'a','text':'Bitácora de operaciones y anomalías'},{id:'b','text':'La canción favorita del operador'},{id:'c','text':'El número de teléfono de pasajeros'},{id:'d','text':'El color del cielo'}], correct:'a'},
+
+      // Grúa STC (M4)
+      {id:'S4Q1', module:'Grúa STC', text:'¿Cuál es la principal preocupación al operar una STC con oleaje?', options:[{id:'a','text':'Balanceo del buque que afecta la precisión'},{id:'b','text':'Que el spreader esté sucio'},{id:'c','text':'Que el muelle sea de color gris'},{id:'d','text':'Que el operador tenga hambre'}], correct:'a'},
+      {id:'S4Q2', module:'Grúa STC', text:'La comunicación con el puente del buque se realiza principalmente por:', options:[{id:'a','text':'Radio y señales establecidas'},{id:'b','text':'Mensajería instantánea'},{id:'c','text':'Señales de humo'},{id:'d','text':'Cartas postales'}], correct:'a'},
+      {id:'S4Q3', module:'Grúa STC', text:'¿Qué verifica el operador en el spreader antes del izado?', options:[{id:'a','text':'Bloqueo de ganchos y sensores'},{id:'b','text':'La matrícula del camión'},{id:'c','text':'El precio del contenedor'},{id:'d','text':'La hora local de la ciudad'}], correct:'a'},
+      {id:'S4Q4', module:'Grúa STC', text:'¿Cuándo debe suspenderse la operación de una STC?', options:[{id:'a','text':'Con vientos muy fuertes o falla de frenos'},{id:'b','text':'Si hace sol'},{id:'c','text':'Si hay tráfico en la vía pública'},{id:'d','text':'Si el operador escucha música'}], correct:'a'},
+
+      // Carretilla Elevadora (M5)
+      {id:'C5Q1', module:'Carretilla Elevadora', text:'¿Qué revisión es imprescindible en una transpaleta eléctrica antes de operar?', options:[{id:'a','text':'Nivel de batería y conexiones'},{id:'b','text':'Que tenga agua en el radiador'},{id:'c','text':'Que el operador tenga guantes nuevos'},{id:'d','text':'Que la carretilla sea roja'}], correct:'a'},
+      {id:'C5Q2', module:'Carretilla Elevadora', text:'¿Por qué no se debe transportar personas sobre la carretilla?', options:[{id:'a','text':'Riesgo de caída y no es su función'},{id:'b','text':'Porque ocupa espacio'},{id:'c','text':'Porque es lento'},{id:'d','text':'Porque el manual lo recomienda'}], correct:'a'},
+      {id:'C5Q3', module:'Carretilla Elevadora', text:'¿Cómo debe estacionarse la carretilla al finalizar la jornada?', options:[{id:'a','text':'Con horquillas bajas, freno de mano puesto y apagada'},{id:'b','text':'Con horquillas altas y motor encendido'},{id:'c','text':'En medio del pasillo'},{id:'d','text':'Con las llaves puestas y sin revisar'}], correct:'a'},
+      {id:'C5Q4', module:'Carretilla Elevadora', text:'¿Qué riesgo aumenta al transportar carga elevada?', options:[{id:'a','text':'Pérdida de estabilidad y vuelco'},{id:'b','text':'Mejor eficiencia'},{id:'c','text':'Más velocidad segura'},{id:'d','text':'Menor consumo de energía'}], correct:'a'}
+    ];
+
+    // State
+    let evalV4_registros = [];
+
+    // Render preguntas
+    function evalV4_render(){
+      const container = document.getElementById('evalV4_quizContainer');
+      container.innerHTML = '';
+      questions.forEach((q, idx) => {
+        const qdiv = document.createElement('div');
+        qdiv.className = 'qcard';
+        qdiv.id = 'evalV4_'+q.id;
+        let html = `<div style="font-weight:800;color:var(--accent);font-size:15px">${idx+1}. <span style="font-weight:700">${q.module}</span> — ${q.text}</div>`;
+        q.options.forEach(opt=>{
+          const inputId = `evalV4_${q.id}_${opt.id}`;
+          html += `<label style="display:block;margin-top:6px"><input type="radio" name="ans_${q.id}" id="${inputId}" value="${opt.id}"> ${opt.text}</label>`;
+        });
+        qdiv.innerHTML = html;
+        container.appendChild(qdiv);
+      });
+    }
+
+    // Calificar
+    window.evalV4_gradeQuiz = function(){
+      const nombre = document.getElementById('evalV4_nombre').value.trim();
+      const fecha = document.getElementById('evalV4_fecha').value;
+      if(!nombre || !fecha){
+        alert('Ingrese nombre y fecha antes de calificar.');
+        return;
+      }
+      let score = 0;
+      const answers = {};
+      const perModule = {}; // {module:{correct:0,total:0}}
+      questions.forEach(q=>{
+        perModule[q.module] = perModule[q.module] || {correct:0, total:0};
+        perModule[q.module].total++;
+        const radios = document.getElementsByName('ans_'+q.id);
+        let selected = null;
+        for(const r of radios){ if(r.checked){ selected = r.value; break; } }
+        answers[q.id] = selected || '';
+        if(selected && selected === q.correct){
+          score++;
+          perModule[q.module].correct++;
+        }
+      });
+      const max = questions.length;
+      const pct = Math.round((score/max)*1000)/10; // one decimal
+      document.getElementById('evalV4_resultBox').textContent = `Resultado: ${score}/${max} — ${pct}%`;
+      // breakdown
+      let breakdownHTML = '<strong>Desglose por módulo:</strong><ul style="margin:6px 0 0 18px">';
+      for(const mod in perModule){
+        const pm = perModule[mod];
+        const modScore = pm.correct;
+        const modTotal = pm.total;
+        breakdownHTML += `<li>${mod}: ${modScore}/${modTotal}</li>`;
+      }
+      breakdownHTML += '</ul>';
+      document.getElementById('evalV4_breakdown').innerHTML = breakdownHTML;
+
+      // Guardar registro
+      const registro = {
+        timestamp: new Date().toISOString(),
+        nombre,
+        fecha,
+        score,
+        max,
+        pct,
+        answers
+      };
+      evalV4_registros.push(registro);
+    };
+
+    // Descargar CSV (incluye todas las respuestas por pregunta)
+    window.evalV4_downloadCSV = function(){
+      if(evalV4_registros.length === 0){
+        alert('No hay registros para exportar. Realice al menos una evaluación.');
+        return;
+      }
+      // Headers: timestamp, nombre, fecha, score, max, pct, q1,q2,...
+      const headers = ['timestamp','nombre','fecha','score','max','pct'].concat(questions.map(q=>q.id));
+      const rows = evalV4_registros.map(r=>{
+        const base = [r.timestamp, r.nombre, r.fecha, r.score, r.max, r.pct+'%'];
+        const ans = questions.map(q=>r.answers[q.id] ? r.answers[q.id] : '');
+        return base.concat(ans);
+      });
+      const csvArr = [headers].concat(rows).map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvArr], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'evaluacion_Manejo_Equipos_v4.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    // Reiniciar intento (limpia selecciones y resultados pero mantiene registros históricos)
+    window.evalV4_startNewAttempt = function(){
+      document.getElementById('evalV4_resultBox').textContent = '';
+      document.getElementById('evalV4_breakdown').innerHTML = '';
+      document.getElementById('evalV4_nombre').value = '';
+      document.getElementById('evalV4_fecha').value = '';
+      questions.forEach(q=>{
+        const radios = document.getElementsByName('ans_'+q.id);
+        for(const r of radios) r.checked = false;
+      });
+      // scroll to evaluation
+      if(typeof showSection === 'function') showSection('evaluacion');
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+
+    // Inicializar render
+    evalV4_render();
+  })();
+  </script>
+</section>
+    <section id="glosario" style="display:none">
+      <h2>Glosario Técnico</h2>
+      <dl>
+        <dt><strong>Spreader:</strong></dt>
+        <dd>Dispositivo utilizado para sujetar contenedores en grúas pórtico o STC.</dd>
+
+        <dt><strong>Centro de gravedad:</strong></dt>
+        <dd>Punto en el cual se considera concentrado el peso de la carga; determina la estabilidad del equipo.</dd>
+
+        <dt><strong>Bitácora:</strong></dt>
+        <dd>Registro oficial donde se documentan las operaciones diarias y mantenimientos realizados.</dd>
+
+        <dt><strong>Ro-Ro:</strong></dt>
+        <dd>Tipo de buque diseñado para transportar vehículos rodantes, su nombre proviene de “Roll On – Roll Off”.</dd>
+
+        <dt><strong>IMO (International Maritime Organization):</strong></dt>
+        <dd>Agencia especializada de la ONU encargada de regular la seguridad marítima y prevenir la contaminación.</dd>
+
+        <dt><strong>Muelles:</strong></dt>
+        <dd>Estructuras de atraque donde se realizan operaciones de carga, descarga y fondeo de embarcaciones.</dd>
+
+        <dt><strong>EPP (Equipo de Protección Personal):</strong></dt>
+        <dd>Elementos que protegen al trabajador frente a riesgos específicos: casco, chaleco, guantes, gafas, botas, etc.</dd>
+
+        <dt><strong>Frenos ABS:</strong></dt>
+        <dd>Sistema de frenos antibloqueo que evita la pérdida de control al frenar bruscamente.</dd>
+
+        <dt><strong>Checklist Operativo:</strong></dt>
+        <dd>Lista de verificación diaria utilizada para confirmar la condición segura de un equipo antes de iniciar labores.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Elaborado por <strong>Jorge E Delgado C</strong> — Centro de Formación Técnico Laboral<br>
+    Documento integrado v4 — Octubre 2025. Todos los derechos reservados.</p>
+  </footer>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('main section').forEach(s=>s.style.display='none');
+  document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const fecha=new Date();
+  const opciones={year:'numeric',month:'long',day:'numeric'};
+  document.getElementById('fechaHeader').textContent=fecha.toLocaleDateString('es-CO',opciones);
+});
+</script>
+
+<!-- 
+  Documento Integrado v4
+  Integración total de contenido v2 + ampliaciones de v3
+  Evaluación reemplazada completamente (versión práctica/teórica 2025)
+  Mantiene formato y estilo visual de v2, codificación UTF-8
+  Autor: Jorge E Delgado C — Centro de Formación Técnico Laboral
+-->
+</body>
+</html>
